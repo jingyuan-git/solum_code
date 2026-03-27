@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mortality Analysis</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h2>CMS Dialysis Mortality - Analysis</h2>
+      <div class="nav">
+        <a href="/">Summary</a>
+        <a href="/analysis">Analysis</a>
+      </div>
+    </header>
+
+    <section class="card">
+      <h3>Filters</h3>
+      <div class="filters">
+        <div><label>Year</label><select id="year"></select></div>
+        <div><label>Month</label><select id="month"></select></div>
+        <div><label>State</label><select id="state"></select></div>
+        <div><label>Compare States (CSV)</label><input id="compareStates" placeholder="CA,TX,NY" /></div>
+        <div><label>ZIP Code</label><input id="zipCode" /></div>
+        <div><label>Facility Name</label><input id="facility" /></div>
+        <div><label>Actions</label><button id="apply">Apply Filters</button></div>
+      </div>
+      <div class="row-actions"><button id="reset">Reset</button></div>
+    </section>
+
+    <section class="card">
+      <h3>Monthly Trend (Average Mortality)</h3>
+      <div id="monthlyTrend" class="bar-wrap"></div>
+    </section>
+
+    <section class="card">
+      <h3>National vs State Average</h3>
+      <div id="nsSummary" class="small">Loading comparison...</div>
+      <div id="stateDelta"></div>
+      <div id="sideBySide"></div>
+    </section>
+
+    <section class="grid2">
+      <div class="card">
+        <h3>By State (Top)</h3>
+        <div id="byState" class="bar-wrap"></div>
+      </div>
+      <div class="card">
+        <h3>By ZIP Code (Top)</h3>
+        <div id="byZip" class="bar-wrap"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3>Distribution</h3>
+      <div id="distribution" class="bar-wrap"></div>
+    </section>
+
+    <section class="card">
+      <h3>Outliers (|z| >= 2.5)</h3>
+      <div id="outliers"></div>
+    </section>
+  </div>
+  <script src="/static/analysis.js?v=7"></script>
+</body>
+</html>

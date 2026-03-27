@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mortality Summary</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h2>CMS Dialysis Mortality - Summary</h2>
+      <div class="nav">
+        <a href="/">Summary</a>
+        <a href="/analysis">Analysis</a>
+      </div>
+    </header>
+
+    <section class="card">
+      <h3>Filters</h3>
+      <div class="filters">
+        <div><label>Year</label><select id="year"></select></div>
+        <div><label>Month</label><select id="month"></select></div>
+        <div><label>State</label><select id="state"></select></div>
+        <div><label>ZIP Code</label><input id="zipCode" /></div>
+        <div><label>Facility Name</label><input id="facility" /></div>
+        <div><label>Actions</label><button id="apply">Apply Filters</button></div>
+      </div>
+      <div class="row-actions">
+        <button id="reset">Reset</button>
+        <button id="exportCsv">Export CSV</button>
+      </div>
+    </section>
+
+    <section class="card metrics" id="metrics"></section>
+
+    <section class="grid2">
+      <div class="card">
+        <h3>Top 10 Highest Mortality</h3>
+        <div id="topHigh"></div>
+      </div>
+      <div class="card">
+        <h3>Top 10 Lowest Mortality</h3>
+        <div id="topLow"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3>Facility Table</h3>
+      <div id="table"></div>
+      <div class="row-actions">
+        <button id="prev">Prev</button>
+        <span class="small" id="pageInfo"></span>
+        <button id="next">Next</button>
+      </div>
+    </section>
+  </div>
+  <script src="/static/summary.js?v=2"></script>
+</body>
+</html>
