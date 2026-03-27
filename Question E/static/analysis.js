@@ -3,7 +3,6 @@ function q() {
     year: document.getElementById("year").value || "",
     month: document.getElementById("month").value || "",
     state: document.getElementById("state").value || "",
-    compareStates: document.getElementById("compareStates").value || "",
     zipCode: document.getElementById("zipCode").value || "",
     facility: document.getElementById("facility").value || "",
   };
@@ -74,18 +73,6 @@ function renderStateComparison(a) {
     })
     .join("");
   table.innerHTML = `<table>${head}${body}</table>`;
-
-  const sbs = document.getElementById("sideBySide");
-  const compareRows = a.sideBySide || [];
-  if (!compareRows.length) {
-    sbs.innerHTML = "";
-    return;
-  }
-  const head2 = "<tr><th>State</th><th>Avg Mortality</th><th>Count</th></tr>";
-  const body2 = compareRows
-    .map((r) => `<tr><td>${r.state}</td><td>${r.avgMortality ?? "-"}</td><td>${r.count}</td></tr>`)
-    .join("");
-  sbs.innerHTML = `<h4>Compare multiple states side-by-side</h4><table>${head2}${body2}</table>`;
 }
 
 function renderOutliers(a) {
@@ -138,7 +125,7 @@ async function refresh() {
 
 document.getElementById("apply").addEventListener("click", refresh);
 document.getElementById("reset").addEventListener("click", () => {
-  ["year", "month", "state", "compareStates", "zipCode", "facility"].forEach(
+  ["year", "month", "state", "zipCode", "facility"].forEach(
     (id) => (document.getElementById(id).value = "")
   );
   refresh();
@@ -147,6 +134,5 @@ document.getElementById("reset").addEventListener("click", () => {
 const debouncedRefresh = debounce(refresh, 300);
 document.getElementById("facility").addEventListener("input", debouncedRefresh);
 document.getElementById("zipCode").addEventListener("input", debouncedRefresh);
-document.getElementById("compareStates").addEventListener("input", debouncedRefresh);
 
 loadFilters().then(refresh);

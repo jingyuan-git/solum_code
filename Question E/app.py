@@ -210,13 +210,6 @@ def safe_avg(vals: List[float]) -> Optional[float]:
     return sum(vals) / len(vals)
 
 
-def parse_state_list(raw: Optional[str]) -> List[str]:
-    if not raw:
-        return []
-    parts = [x.strip().upper() for x in raw.split(",")]
-    return [p for p in parts if p]
-
-
 def summarize(records: List[Dict[str, Any]]) -> Dict[str, Any]:
     if not records:
         return {
@@ -358,51 +351,6 @@ def build_state_vs_national(records_no_state_filter: List[Dict[str, Any]], selec
     }
 
 
-def build_side_by_side(records_no_state_filter: List[Dict[str, Any]], states: List[str]) -> List[Dict[str, Any]]:
-    by_state = defaultdict(list)
-    for r in records_no_state_filter:
-        st = (r.get("state") or "").upper()
-        if st:
-            by_state[st].append(r["mortality"])
-
-    out = []
-    for st in states:
-        vals = by_state.get(st, [])
-        out.append(
-            {
-                "state": st,
-                "avgMortality": round(sum(vals) / len(vals), 4) if vals else None,
-                "count": len(vals),
-            }
-        )
-    return out
-
-
-def build_compare_monthly(records_no_state_filter: List[Dict[str, Any]], states: List[str]) -> List[Dict[str, Any]]:
-    if not states:
-        return []
-
-    monthly_state = defaultdict(list)
-    months = set()
-
-    for r in records_no_state_filter:
-        st = (r.get("state") or "").upper()
-        y = r.get("year")
-        m = r.get("month")
-        if st in states and y is not None and m is not None:
-            monthly_state[(y, m, st)].append(r["mortality"])
-            months.add((y, m))
-
-    out = []
-    for y, m in sorted(months):
-        row: Dict[str, Any] = {"year": y, "month": m}
-        for st in states:
-            vals = monthly_state.get((y, m, st), [])
-            row[st] = round(sum(vals) / len(vals), 4) if vals else None
-        out.append(row)
-    return out
-
-
 def build_outliers(records: List[Dict[str, Any]], top_n: int = 20) -> List[Dict[str, Any]]:
     vals = [r["mortality"] for r in records]
     if len(vals) < 3:
@@ -526,17 +474,14 @@ def api_analysis(
     year: Optional[int] = Query(default=None),
     month: Optional[int] = Query(default=None),
     state: Optional[str] = Query(default=None),
-    compareStates: Optional[str] = Query(default=None),
     zipCode: Optional[str] = Query(default=None),
     facility: Optional[str] = Query(default=None),
 ):
-    compare_states = parse_state_list(compareStates)
     key = (
         "analysis",
         year,
         month,
         normalize(state).upper(),
-        tuple(compare_states),
         normalize(zipCode),
         normalize(facility).lower(),
     )
@@ -548,8 +493,6 @@ def api_analysis(
         base_scope = filter_records(RECORDS, year, month, None, zipCode, facility)
         result = build_analysis(filtered_data)
         result.update(build_state_vs_national(base_scope, state))
-        result["sideBySide"] = build_side_by_side(base_scope, compare_states)
-        result["compareMonthlyTrend"] = build_compare_monthly(base_scope, compare_states)
         result["outliers"] = build_outliers(filtered_data, top_n=20)
         return result
 

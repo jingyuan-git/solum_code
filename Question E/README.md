@@ -30,8 +30,6 @@ Bonus completed:
 - Export filtered results (CSV)
 - National vs state average comparison
 - Basic performance optimization (server-side TTL cache + frontend input debounce)
-- Compare multiple states side-by-side (`compareStates`, e.g. `CA,TX,NY`)
-  - Includes both per-state averages and monthly side-by-side table
 - Highlight outliers (z-score based, `|z| >= 2.5`)
 
 ## Data Handling
